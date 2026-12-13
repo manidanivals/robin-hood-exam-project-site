@@ -9,15 +9,34 @@
     --side-space: 40px;
 
 
-    --background-color-light: #ededed;
-    --background-color-dark-bg: #111111;
-    --primary-color: #d4aa55;
-    --curtain-color: #5e0d1b;
-    --curtain-color-light: #8a1a2e;
-    --curtain-color-dark: #2e0610;
-    --color-light: #ededed;
-    --color-dark: #373737;
+    /* Colour palette from the style guide */
+    --forest-green: #16310D;
+    --red-wine: #A10E0E;
+    --mustard-yellow: #E8AF21;
+    --oak-brown: #513B19;
+    --black: #020202;
+    --milano-red: #B10F0F;
+    --moss-green: #558932;
+    --gold: #F4D13D;
+    --dirt-brown: #8C6531;
+    --light-grey: #D9D9D9;
+    --off-white: #F7F3EA;
+
+    /* Tints made from the palette */
+    --forest-green-glow: #32591E;
+    --red-wine-dark: #590808;
+
+
+    --background-color-light: var(--light-grey);
+    --background-color-dark-bg: var(--forest-green);
+    --primary-color: var(--gold);
+    --curtain-color: var(--red-wine);
+    --curtain-color-light: var(--milano-red);
+    --curtain-color-dark: var(--red-wine-dark);
+    --color-light: var(--light-grey);
+    --color-dark: var(--black);
     --color-white: #ffffff;
+    --card-shadow: 0 2px 10px #16310d26;
 
 }
 
@@ -36,9 +55,9 @@ html {
 
 body {
     width: var(--width-full);
-    font-family: 'Roboto', sans-serif;
-    background-color: var(--background-color-dark-bg);
-    color: var(--color-light);
+    font-family: 'IBM Plex Serif', serif;
+    background-color: var(--off-white);
+    color: var(--forest-green);
     position: relative;
 }
 
@@ -57,7 +76,7 @@ body {
     width: var(--width-full);
     height: 100vh;
     overflow: hidden;
-    background: radial-gradient(ellipse at center, #3a2418 0%, var(--background-color-dark-bg) 70%);
+    background: radial-gradient(ellipse at center, var(--forest-green-glow) 0%, var(--background-color-dark-bg) 70%);
 }
 
 .stage_content {
@@ -74,6 +93,7 @@ body {
     padding: 0 var(--padding-default);
     opacity: calc(0.25 + var(--p, 0) * 0.75);
     transform: scale(calc(0.94 + var(--p, 0) * 0.06));
+    color: var(--off-white);
 }
 
 .stage_content h6 {
@@ -101,7 +121,7 @@ body {
     left: 0;
     width: var(--width-full);
     height: 100%;
-    background: conic-gradient(from 180deg at 50% -10%, transparent 168deg, #ffe2aa28 180deg, transparent 192deg);
+    background: conic-gradient(from 180deg at 50% -10%, transparent 168deg, #f4d13d29 180deg, transparent 192deg);
     pointer-events: none;
 }
 
@@ -110,35 +130,45 @@ body {
     bottom: 0;
     left: 0;
     width: var(--width-full);
-    height: 120px;
-    background: linear-gradient(to bottom, transparent, #1b1311);
-    border-top: 1px solid #d4aa5526;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, var(--off-white));
 }
 
 .curtain {
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 51%;
-    background:
-        repeating-linear-gradient(90deg, #00000073 0%, #ffffff0d 5%, transparent 8%, #00000059 11%),
-        linear-gradient(to bottom, var(--curtain-color-light), var(--curtain-color) 35%, var(--curtain-color-dark));
-    box-shadow: 0 0 60px #000000b3;
+    width: 50.1%;
     will-change: transform;
+}
+
+.curtain::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/curtain.svg');
+    background-size: 199.6% 100%;
+    background-position: right top;
+    background-repeat: no-repeat;
+}
+
+.curtain_left::before {
+    transform: scaleX(-1);
 }
 
 .curtain_left {
     left: 0;
     transform-origin: left center;
     transform: translateX(calc(var(--p, 0) * -100%)) scaleX(calc(1 - var(--p, 0) * 0.25));
-    border-right: 6px solid var(--primary-color);
 }
 
 .curtain_right {
     right: 0;
     transform-origin: right center;
     transform: translateX(calc(var(--p, 0) * 100%)) scaleX(calc(1 - var(--p, 0) * 0.25));
-    border-left: 6px solid var(--primary-color);
 }
 
 .navigation {
@@ -171,11 +201,15 @@ body {
 .menu_container {
     width: var(--width-12col);
     padding: 0 var(--padding-default);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .menu_container ul {
     display: flex;
-    justify-content: center;
+    align-items: center;
+    justify-content: flex-end;
 }
 
 .menu_container ul li {
@@ -183,7 +217,7 @@ body {
 }
 
 .menu_container li a {
-    color: var(--background-color-light);
+    color: var(--off-white);
     text-decoration: none;
     text-transform: uppercase;
     font-size: 14px;
@@ -232,14 +266,15 @@ body {
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    border-bottom: 1px solid var(--background-color-light);
+    border-bottom: 1px solid var(--light-grey);
+    color: var(--red-wine);
     text-transform: uppercase;
 }
 
 .quote {
     font-size: 24px;
     line-height: 1.4;
-    color: var(--primary-color);
+    color: var(--red-wine);
     max-width: 700px;
     margin-bottom: 30px;
 }
@@ -264,11 +299,12 @@ body {
 }
 
 .cast_card {
-    background-color: var(--background-color-light);
-    color: var(--color-dark);
+    background-color: var(--color-white);
+    color: var(--black);
     border-radius: 5px;
-    border-left: 1px solid var(--curtain-color-light);
+    border-left: 4px solid var(--curtain-color);
     padding: 25px 30px;
+    box-shadow: var(--card-shadow);
 }
 
 .cast_card h5 {
@@ -296,7 +332,7 @@ body {
     text-align: left;
     padding: 15px 10px 15px 0;
     font-size: 16px;
-    border-bottom: 1px solid var(--color-dark);
+    border-bottom: 1px solid var(--light-grey);
 }
 
 .dates_table th {
@@ -318,7 +354,7 @@ body {
 }
 
 .button:hover {
-    background-color: var(--color-light);
+    background-color: var(--mustard-yellow);
 }
 
 
@@ -326,16 +362,76 @@ body {
 
 .footer {
     width: var(--width-full);
-    background-color: var(--primary-color);
-    padding: 40px 0;
+    background-color: var(--forest-green);
+    color: var(--off-white);
 }
 
 .footer_content {
     width: var(--width-12col);
     margin: 0 auto;
     padding: 0 20px;
-    color: var(--background-color-dark-bg);
+}
+
+.footer_columns {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.footer_logo {
+    height: 70px;
+    width: auto;
+    margin-bottom: 15px;
+}
+
+.footer_column h6 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.footer_column p {
+    margin-bottom: 8px;
+}
+
+.footer_column ul {
+    list-style: none;
+}
+
+.footer_column li {
+    margin-bottom: 8px;
+}
+
+.footer a {
+    color: var(--off-white);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.footer a:hover {
+    border-bottom-color: var(--off-white);
+}
+
+.footer_bottom {
+    background-color: var(--black);
+    color: var(--light-grey);
     font-size: 12px;
+}
+
+.footer_bottom .footer_content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 18px;
+    padding-bottom: 18px;
 }
 
 
@@ -374,4 +470,569 @@ body {
         width: calc(100% - 40px);
         padding: 0;
     }
+}
+
+
+/* Navigation: tickets button and active page */
+
+.menu_container li a.nav_tickets {
+    background-color: var(--primary-color);
+    color: var(--background-color-dark-bg);
+    font-weight: 700;
+    padding: 8px 20px;
+    margin: 0 10px;
+    border-right: none;
+    border-radius: 3px;
+}
+
+.menu_container li a.nav_tickets:hover {
+    background-color: var(--color-light);
+    color: var(--background-color-dark-bg);
+}
+
+.menu_container li a.active {
+    color: var(--primary-color);
+}
+
+.menu_container li a.nav_tickets.active {
+    color: var(--background-color-dark-bg);
+    background-color: var(--color-white);
+}
+
+.more_link {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--red-wine);
+    border-bottom: 1px solid var(--red-wine);
+    transition: 0.3s;
+}
+
+.more_link:hover {
+    color: var(--forest-green);
+    border-color: var(--forest-green);
+}
+
+/* Inner pages */
+
+.page_intro {
+    padding-top: 150px;
+    padding-bottom: 20px;
+}
+
+.page_title {
+    font-size: 56px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.page_lead {
+    font-size: 18px;
+    line-height: 1.5;
+    max-width: 700px;
+    color: var(--red-wine);
+}
+
+.story_text h3 {
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 25px 0 10px 0;
+}
+
+.ticket_list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--grid-gap);
+}
+
+.ticket_card {
+    background-color: var(--color-white);
+    color: var(--black);
+    border-radius: 5px;
+    border-left: 4px solid var(--curtain-color);
+    padding: 25px 30px;
+    box-shadow: var(--card-shadow);
+}
+
+.ticket_card h5 {
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.ticket_card .ticket_time {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.ticket_card p {
+    font-size: 16px;
+}
+
+.ticket_card .button {
+    background-color: var(--curtain-color);
+    color: var(--color-white);
+}
+
+.ticket_card .button:hover {
+    background-color: var(--curtain-color-light);
+}
+
+@media (width <= 768px) {
+    .menu_container li a.nav_tickets {
+        padding: 6px 12px;
+        margin: 0 5px;
+    }
+
+    .page_intro {
+        padding-top: 110px;
+    }
+
+    .page_title {
+        font-size: 36px;
+    }
+
+    .ticket_list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Homepage: carousel, info boxes, call to action */
+
+.carousel_track {
+    position: relative;
+    display: flex;
+    gap: var(--grid-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.carousel_track::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel_slide {
+    flex: 0 0 calc(50% - 5px);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-white);
+    color: var(--black);
+    border-radius: 5px;
+    border-left: 4px solid var(--curtain-color);
+    overflow: hidden;
+    text-decoration: none;
+    transition: 0.3s;
+    box-shadow: var(--card-shadow);
+}
+
+.carousel_image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background-color: var(--color-dark);
+}
+
+.carousel_body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px 30px;
+}
+
+.carousel_slide:hover {
+    background-color: var(--off-white);
+}
+
+.carousel_slide_primary {
+    background-color: var(--primary-color);
+    color: var(--background-color-dark-bg);
+}
+
+.carousel_slide_primary:hover {
+    background-color: var(--mustard-yellow);
+}
+
+.carousel_kicker {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.carousel_slide h5 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.carousel_slide p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.carousel_link {
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.carousel_buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--grid-gap);
+    margin-top: 15px;
+}
+
+.carousel_button {
+    width: 40px;
+    height: 40px;
+    background-color: transparent;
+    color: var(--red-wine);
+    border: 1px solid var(--red-wine);
+    border-radius: 3px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.carousel_button:hover {
+    background-color: var(--red-wine);
+    color: var(--color-white);
+}
+
+.info_list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--grid-gap);
+}
+
+.info_card p {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.call_to_action {
+    width: var(--width-full);
+    padding: 70px 20px;
+    text-align: center;
+    background: linear-gradient(to bottom, var(--curtain-color-dark), var(--curtain-color));
+    border-top: 6px solid var(--primary-color);
+    color: var(--off-white);
+}
+
+.call_to_action h2 {
+    font-size: 37px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.call_to_action p {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+@media (width <= 768px) {
+    .carousel_slide {
+        flex: 0 0 85%;
+    }
+
+    .info_list {
+        grid-template-columns: 1fr;
+    }
+
+    .call_to_action h2 {
+        font-size: 26px;
+    }
+}
+
+
+/* Logo */
+
+.logo_link {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    height: 44px;
+    width: auto;
+}
+
+.hero_title_logo {
+    display: block;
+    height: 240px;
+    width: auto;
+}
+
+@media (width <= 768px) {
+    .logo {
+        height: 36px;
+    }
+
+    .hero_title_logo {
+        height: 150px;
+    }
+
+    .menu_container {
+        padding: 0 10px;
+    }
+
+    /* the logo already links home, so the Home link is hidden to save space */
+    .menu_container li a.nav_home {
+        display: none;
+    }
+}
+
+
+/* Flip cards (cast page) */
+
+.flip_hint {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: var(--red-wine);
+}
+
+.flip_card {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.flip_inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.flip_card.flipped .flip_inner {
+    transform: rotateY(180deg);
+}
+
+.flip_face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 5px;
+    border-left: 1px solid var(--curtain-color-light);
+    background-color: var(--color-dark);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip_back {
+    transform: rotateY(180deg);
+}
+
+.flip_image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.flip_label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    padding: 50px 20px 18px 20px;
+    background: linear-gradient(to top, #000000e6, transparent);
+}
+
+.flip_role {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary-color);
+}
+
+.flip_name {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flip_inner {
+        transition: none;
+    }
+}
+
+@media (width <= 768px) {
+    .cast_list.flip_list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (width <= 768px) {
+    .footer_columns {
+        grid-template-columns: 1fr 1fr;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .footer_brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer_bottom .footer_content {
+        flex-direction: column;
+    }
+}
+
+
+/* Scenery behind the curtains */
+
+.stage_decor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--width-full);
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.decor {
+    position: absolute;
+    height: auto;
+    user-select: none;
+}
+
+.decor_tendrils {
+    top: 6%;
+    left: 0;
+    width: 100%;
+    opacity: 0.25;
+}
+
+.decor_tendrils_two {
+    right: 0;
+    bottom: 0;
+    width: 55vw;
+    opacity: 0.3;
+    transform: scaleX(-1);
+}
+
+.decor_more_vines {
+    top: 0;
+    right: 6%;
+    height: 90%;
+    width: auto;
+    opacity: 0.5;
+}
+
+.decor_vine {
+    top: 0;
+    left: 3%;
+    height: 82%;
+    width: auto;
+}
+
+.decor_branch {
+    top: 11%;
+    right: -2%;
+    width: 36vw;
+    transform: scaleX(-1);
+}
+
+.decor_target {
+    right: 10%;
+    bottom: 9vh;
+    height: 34vh;
+    width: auto;
+    filter: drop-shadow(0 10px 14px #00000080);
+}
+
+.decor_leaf_one {
+    left: 27%;
+    top: 60%;
+    width: 4vw;
+    transform: rotate(-25deg);
+}
+
+.decor_leaf_two {
+    right: 30%;
+    top: 26%;
+    width: 3vw;
+    transform: rotate(40deg);
+}
+
+.decor_leaf_three {
+    left: 41%;
+    bottom: 13%;
+    width: 3.2vw;
+    transform: rotate(110deg);
+}
+
+@media (width <= 768px) {
+    .decor_tendrils_two,
+    .decor_more_vines,
+    .decor_leaf_three {
+        display: none;
+    }
+
+    .decor_vine {
+        left: -12%;
+        height: 60%;
+    }
+
+    .decor_branch {
+        top: 12%;
+        width: 62vw;
+    }
+
+    .decor_target {
+        right: 4%;
+        height: 22vh;
+    }
+
+    .decor_leaf_one {
+        width: 9vw;
+    }
+
+    .decor_leaf_two {
+        width: 8vw;
+    }
+}
+
+
+/* Small colour touches */
+
+.carousel_slide:not(.carousel_slide_primary) .carousel_kicker {
+    color: var(--red-wine);
 }

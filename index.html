@@ -4,28 +4,30 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Robin Hood</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,700;1,400&display=swap">
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
 
-    <nav class="navigation">
-        <div class="menu_container">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#story">Story</a></li>
-                <li><a href="index.html#cast">Company</a></li>
-                <li><a href="index.html#tickets">Tickets</a></li>
-            </ul>
-        </div>
-    </nav>
+    <div id="site_header"></div>
 
     <header class="hero" id="hero">
         <div class="stage">
+            <div class="stage_decor" aria-hidden="true">
+                <img class="decor decor_tendrils" src="images/decor/vines-and-fruit.svg" alt="">
+                <img class="decor decor_tendrils_two" src="images/decor/vines-leafless.svg" alt="">
+                <img class="decor decor_more_vines" src="images/decor/more-vines.svg" alt="">
+                <img class="decor decor_vine" src="images/decor/vine.svg" alt="">
+                <img class="decor decor_branch" src="images/decor/branch.svg" alt="">
+                <img class="decor decor_leaf decor_leaf_one" src="images/decor/leaf.svg" alt="">
+                <img class="decor decor_leaf decor_leaf_two" src="images/decor/leaf.svg" alt="">
+                <img class="decor decor_leaf decor_leaf_three" src="images/decor/leaf.svg" alt="">
+            </div>
             <div class="stage_content">
-                <h6>A new play in two acts</h6>
-                <h1>Robin<br>Hood</h1>
-                <p>Playing 14–29 March at the Old Mill Theatre</p>
+                <h6>Skarntyden presents</h6>
+                <h1 class="hero_title"><img class="hero_title_logo" src="images/logo.svg" alt="Robin Hood"></h1>
+                <p>Musikhuset Esbjerg · Winter holiday 2027</p>
             </div>
             <div class="spotlight"></div>
             <div class="stage_floor"></div>
@@ -36,57 +38,84 @@
     </header>
 
     <main>
-        <section class="content_area" id="story">
-            <p class="quote">“A king in exile, a sheriff in power, and a forest that belongs to no one.”</p>
-            <h2 class="section_headline">The story</h2>
-            <div class="story_text">
-                <p>Nottingham is crushed under taxes while the king is away. When a disgraced nobleman is outlawed for defending a starving village, he disappears into Sherwood Forest and comes back as Robin Hood.</p>
-                <p>With Little John, Friar Tuck and a band of outcasts at his side, Robin steals from the Sheriff’s tax carts and gives to the poor, until the Sheriff sets a trap at the archery tournament.</p>
-                <p>Running time: 1 hour 50 minutes, including one interval.</p>
+        <section class="content_area" id="explore">
+            <h2 class="section_headline">Explore the play</h2>
+            <div class="carousel">
+                <div class="carousel_track" tabindex="0">
+                    <a class="carousel_slide carousel_slide_primary" href="tickets.html">
+                        <img class="carousel_image" src="https://picsum.photos/seed/sherwood-tickets/800/500" width="800" height="500" alt="Placeholder image for the tickets page">
+                        <div class="carousel_body">
+                            <div>
+                                <p class="carousel_kicker">Tickets</p>
+                                <h5>Get your seats</h5>
+                                <p>Dates, prices and everything you need to know before you come.</p>
+                            </div>
+                            <span class="carousel_link">Get tickets →</span>
+                        </div>
+                    </a>
+                    <a class="carousel_slide" href="story.html">
+                        <img class="carousel_image" src="https://picsum.photos/seed/sherwood-story/800/500" width="800" height="500" alt="Placeholder image for the story page">
+                        <div class="carousel_body">
+                            <div>
+                                <p class="carousel_kicker">The story</p>
+                                <h5>Into Sherwood Forest</h5>
+                                <p>Follow Robin and his band of outcasts, from the market square to the archery tournament.</p>
+                            </div>
+                            <span class="carousel_link">Read the story →</span>
+                        </div>
+                    </a>
+                    <a class="carousel_slide" href="cast.html">
+                        <img class="carousel_image" src="https://picsum.photos/seed/sherwood-cast/800/500" width="800" height="500" alt="Placeholder image for the company page">
+                        <div class="carousel_body">
+                            <div>
+                                <p class="carousel_kicker">The company</p>
+                                <h5>Meet the cast</h5>
+                                <p>The outlaws, the Sheriff and everyone trying to catch them.</p>
+                            </div>
+                            <span class="carousel_link">Meet the company →</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="carousel_buttons">
+                    <button class="carousel_button carousel_button_previous" type="button" aria-label="Previous">←</button>
+                    <button class="carousel_button carousel_button_next" type="button" aria-label="Next">→</button>
+                </div>
             </div>
         </section>
 
-        <section class="content_area" id="cast">
-            <h2 class="section_headline">The company</h2>
-            <div class="cast_list">
-                <div class="cast_card">
-                    <h5>Marta Linde</h5>
-                    <p>Robin Hood</p>
+        <section class="content_area" id="info">
+            <h2 class="section_headline">Before you come</h2>
+            <div class="info_list">
+                <div class="cast_card info_card">
+                    <h5>The story</h5>
+                    <p>Nottingham is crushed under taxes while the king is away. When a nobleman is outlawed for defending a starving village, he disappears into Sherwood Forest and comes back as Robin Hood.</p>
                 </div>
-                <div class="cast_card">
-                    <h5>Jonas Beck</h5>
-                    <p>The Sheriff of Nottingham</p>
+                <div class="cast_card info_card">
+                    <h5>When and where</h5>
+                    <p><strong>Where:</strong> Musikhuset Esbjerg</p>
+                    <p><strong>When:</strong> Winter holiday 2027</p>
+                    <p>Dates, prices and how to get there are on the Tickets page.</p>
                 </div>
-                <div class="cast_card">
-                    <h5>Priya Nair</h5>
-                    <p>Maid Marian</p>
-                </div>
-                <div class="cast_card">
-                    <h5>Oskar Dahl</h5>
-                    <p>Little John</p>
+                <div class="cast_card info_card">
+                    <h5>For the family</h5>
+                    <p><strong>Who it's for:</strong> children, parents and grandparents together</p>
+                    <p><strong>Age advice:</strong> 8 and up</p>
+                    <p><strong>Running time:</strong> 1 hour 50 minutes, including one interval</p>
                 </div>
             </div>
         </section>
 
-        <section class="content_area" id="tickets">
-            <h2 class="section_headline">Performances</h2>
-            <table class="dates_table">
-                <tbody>
-                    <tr><th>Fri 14 March</th><td>19:30</td><td>Opening night</td></tr>
-                    <tr><th>Sat 22 March</th><td>19:30</td><td>Post-show talk with the cast</td></tr>
-                    <tr><th>Sat 29 March</th><td>14:00</td><td>Matinee, final performance</td></tr>
-                </tbody>
-            </table>
-            <a class="button" href="#tickets">Book tickets</a>
+        <section class="call_to_action">
+            <h2>An adventure in Sherwood that the whole family shares</h2>
+            <p>Bring the children, bring the grandparents.</p>
+            <a class="button" href="tickets.html">Get tickets</a>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="footer_content">
-            <p>Robin Hood. Written and directed by some dead guy.</p>
-        </div>
-    </footer>
+    <div id="site_footer"></div>
 
+    <script src="scripts/layout.js"></script>
+    <script src="scripts/carousel.js"></script>
     <script src="scripts/script.js"></script>
 </body>
 </html>
