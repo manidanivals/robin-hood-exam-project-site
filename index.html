@@ -1,12 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Robin Hood</title>
-    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <title>Robin Hood | Skarntyden</title>
+    <meta name="description" content="Skarntyden presents Robin Hood, an adventure in Sherwood Forest for children, parents and grandparents. Ages 8 and up.">
+    <!-- Social Preview meta tags -->
+    <meta property="og:title" content="Robin Hood - Family Theatre by Skarntyden">
+    <meta property="og:description" content="Skarntyden presents Robin Hood, an adventure in Sherwood Forest for children, parents and grandparents. Ages 8 and up.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Robin Hood">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,700;1,400&display=swap">
     <link rel="stylesheet" href="styles/style.css">
+    <script type="application/ld+json">
+        {
+        "@context": "https://schema.org",
+        "@type": "TheaterEvent",
+        "name": "Robin Hood",
+        "description": "A family theatre performance presented by Skarntyden at Musikhuset Esbjerg.",
+        "url": "https://manidanivals.github.io/robin-hood-exam-project-site/",
+        "location": {
+            "@type": "PerformingArtsTheater",
+            "name": "Musikhuset Esbjerg"
+        }
+        }
+    </script>
 </head>
 <body>
 
@@ -15,27 +37,28 @@
     <header class="hero" id="hero">
         <div class="stage">
             <div class="stage_decor" aria-hidden="true">
-                <img class="decor decor_tendrils" src="images/decor/vines-and-fruit.svg" alt="">
-                <img class="decor decor_tendrils_two" src="images/decor/vines-leafless.svg" alt="">
-                <img class="decor decor_more_vines" src="images/decor/more-vines.svg" alt="">
-                <img class="decor decor_vine" src="images/decor/vine.svg" alt="">
-                <img class="decor decor_branch" src="images/decor/branch.svg" alt="">
-                <img class="decor decor_leaf decor_leaf_one" src="images/decor/leaf.svg" alt="">
-                <img class="decor decor_leaf decor_leaf_two" src="images/decor/leaf.svg" alt="">
-                <img class="decor decor_leaf decor_leaf_three" src="images/decor/leaf.svg" alt="">
+                <img class="decor decor_tendrils" src="assets/decor/vines-and-fruit.svg" alt="">
+                <img class="decor decor_tendrils_two" src="assets/decor/vines-leafless.svg" alt="">
+                <img class="decor decor_more_vines" src="assets/decor/more-vines.svg" alt="">
+                <img class="decor decor_vine" src="assets/decor/vine.svg" alt="">
+                <img class="decor decor_branch" src="assets/decor/branch.svg" alt="">
+                <img class="decor decor_leaf decor_leaf_one" src="assets/decor/leaf.svg" alt="">
+                <img class="decor decor_leaf decor_leaf_two" src="assets/decor/leaf.svg" alt="">
+                <img class="decor decor_leaf decor_leaf_three" src="assets/decor/leaf.svg" alt="">
             </div>
             <div class="stage_content">
                 <h6>Skarntyden presents</h6>
-                <h1 class="hero_title"><img class="hero_title_logo" src="images/logo.svg" alt="Robin Hood"></h1>
+                <h1 class="hero_title"><img class="hero_title_logo" src="assets/logo.svg" alt="Robin Hood"></h1>
                 <p>Musikhuset Esbjerg · Winter holiday 2027</p>
             </div>
             <div class="spotlight"></div>
-            <div class="stage_floor"></div>
             <div class="curtain curtain_left"></div>
             <div class="curtain curtain_right"></div>
             <p class="scroll_hint">Scroll to open the curtain</p>
         </div>
     </header>
+
+    <div class="hero_fade" aria-hidden="true"></div>
 
     <main>
         <section class="content_area" id="explore">
@@ -43,33 +66,33 @@
             <div class="carousel">
                 <div class="carousel_track" tabindex="0">
                     <a class="carousel_slide carousel_slide_primary" href="tickets.html">
-                        <img class="carousel_image" src="https://picsum.photos/seed/sherwood-tickets/800/500" width="800" height="500" alt="Placeholder image for the tickets page">
+                        <img class="carousel_image" loading="lazy" src="https://picsum.photos/seed/sherwood-tickets/800/500" width="800" height="500" alt="Placeholder image for the tickets page">
                         <div class="carousel_body">
                             <div>
                                 <p class="carousel_kicker">Tickets</p>
-                                <h5>Get your seats</h5>
+                                <h3>Get your seats</h3>
                                 <p>Dates, prices and everything you need to know before you come.</p>
                             </div>
                             <span class="carousel_link">Get tickets →</span>
                         </div>
                     </a>
                     <a class="carousel_slide" href="story.html">
-                        <img class="carousel_image" src="https://picsum.photos/seed/sherwood-story/800/500" width="800" height="500" alt="Placeholder image for the story page">
+                        <img class="carousel_image" loading="lazy" src="https://picsum.photos/seed/sherwood-story/800/500" width="800" height="500" alt="Placeholder image for the story page">
                         <div class="carousel_body">
                             <div>
                                 <p class="carousel_kicker">The story</p>
-                                <h5>Into Sherwood Forest</h5>
+                                <h3>Into Sherwood Forest</h3>
                                 <p>Follow Robin and his band of outcasts, from the market square to the archery tournament.</p>
                             </div>
                             <span class="carousel_link">Read the story →</span>
                         </div>
                     </a>
                     <a class="carousel_slide" href="cast.html">
-                        <img class="carousel_image" src="https://picsum.photos/seed/sherwood-cast/800/500" width="800" height="500" alt="Placeholder image for the company page">
+                        <img class="carousel_image" loading="lazy" src="https://picsum.photos/seed/sherwood-cast/800/500" width="800" height="500" alt="Placeholder image for the company page">
                         <div class="carousel_body">
                             <div>
                                 <p class="carousel_kicker">The company</p>
-                                <h5>Meet the cast</h5>
+                                <h3>Meet the cast</h3>
                                 <p>The outlaws, the Sheriff and everyone trying to catch them.</p>
                             </div>
                             <span class="carousel_link">Meet the company →</span>
@@ -82,22 +105,30 @@
                 </div>
             </div>
         </section>
-
+        <section class="content_area" id="trailer">
+            <h2 class="section_headline">Watch the trailer</h2>
+            <div class="video_wrapper">
+                <video controls preload="metadata">
+                    <source src="\assets\video\RobinHoodPromo.mp4" type="video/mp4">
+                    Your browser can't play this video. <a href="\assets\video\RobinHoodPromo.mp4">Download it instead</a>.
+                </video>
+            </div>
+        </section>
         <section class="content_area" id="info">
             <h2 class="section_headline">Before you come</h2>
             <div class="info_list">
                 <div class="cast_card info_card">
-                    <h5>The story</h5>
+                    <h3>The story</h3>
                     <p>Nottingham is crushed under taxes while the king is away. When a nobleman is outlawed for defending a starving village, he disappears into Sherwood Forest and comes back as Robin Hood.</p>
                 </div>
                 <div class="cast_card info_card">
-                    <h5>When and where</h5>
+                    <h3>When and where</h3>
                     <p><strong>Where:</strong> Musikhuset Esbjerg</p>
                     <p><strong>When:</strong> Winter holiday 2027</p>
                     <p>Dates, prices and how to get there are on the Tickets page.</p>
                 </div>
                 <div class="cast_card info_card">
-                    <h5>For the family</h5>
+                    <h3>For the family</h3>
                     <p><strong>Who it's for:</strong> children, parents and grandparents together</p>
                     <p><strong>Age advice:</strong> 8 and up</p>
                     <p><strong>Running time:</strong> 1 hour 50 minutes, including one interval</p>

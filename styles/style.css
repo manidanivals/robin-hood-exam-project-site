@@ -1,7 +1,7 @@
 :root {
 
     --width-full: 100%;
-    --width-12col: 1200px;
+    --width-12col: min(100%, 1200px);
 
 
     --grid-gap: 10px;
@@ -9,7 +9,7 @@
     --side-space: 40px;
 
 
-    /* Colour palette from the style guide */
+    /*Colour palette*/
     --forest-green: #16310D;
     --red-wine: #A10E0E;
     --mustard-yellow: #E8AF21;
@@ -22,7 +22,7 @@
     --light-grey: #D9D9D9;
     --off-white: #F7F3EA;
 
-    /* Tints made from the palette */
+    /*Tints made from the palette*/
     --forest-green-glow: #32591E;
     --red-wine-dark: #590808;
 
@@ -41,7 +41,7 @@
 }
 
 
-* {
+*{
     padding: 0;
     margin: 0;
     box-sizing: border-box;
@@ -62,7 +62,7 @@ body {
 }
 
 
-/* Hero with curtains */
+/*Hero with curtains*/
 
 .hero {
     width: var(--width-full);
@@ -91,8 +91,8 @@ body {
     align-items: center;
     text-align: center;
     padding: 0 var(--padding-default);
-    opacity: calc(0.25 + var(--p, 0) * 0.75);
-    transform: scale(calc(0.94 + var(--p, 0) * 0.06));
+    opacity: calc(0.25 + var(--p, 0)*0.75);
+    transform: scale(calc(0.94 + var(--p, 0)*0.06));
     color: var(--off-white);
 }
 
@@ -149,7 +149,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url('../images/curtain.svg');
+    background-image: url('../assets/curtain.svg');
     background-size: 199.6% 100%;
     background-position: right top;
     background-repeat: no-repeat;
@@ -162,13 +162,13 @@ body {
 .curtain_left {
     left: 0;
     transform-origin: left center;
-    transform: translateX(calc(var(--p, 0) * -100%)) scaleX(calc(1 - var(--p, 0) * 0.25));
+    transform: translateX(calc(var(--p, 0)*-100%)) scaleX(calc(1 - var(--p, 0)*0.25));
 }
 
 .curtain_right {
     right: 0;
     transform-origin: right center;
-    transform: translateX(calc(var(--p, 0) * 100%)) scaleX(calc(1 - var(--p, 0) * 0.25));
+    transform: translateX(calc(var(--p, 0)*100%)) scaleX(calc(1 - var(--p, 0)*0.25));
 }
 
 .navigation {
@@ -245,12 +245,12 @@ body {
     font-size: 14px;
     text-transform: uppercase;
     color: var(--primary-color);
-    opacity: calc(1 - var(--p, 0) * 6);
+    opacity: calc(1 - var(--p, 0)*6);
     pointer-events: none;
 }
 
 
-/* Content */
+/*Content*/
 
 .content_area {
     width: var(--width-12col);
@@ -290,7 +290,7 @@ body {
 }
 
 
-/* Cast */
+/*Cast*/
 
 .cast_list {
     display: grid;
@@ -307,7 +307,7 @@ body {
     box-shadow: var(--card-shadow);
 }
 
-.cast_card h5 {
+.cast_card h3 {
     font-size: 20px;
     font-weight: 700;
     margin-bottom: 10px;
@@ -319,7 +319,7 @@ body {
 }
 
 
-/* Performances */
+/*Performances*/
 
 .dates_table {
     width: 100%;
@@ -358,7 +358,7 @@ body {
 }
 
 
-/* Footer */
+/*Footer*/
 
 .footer {
     width: var(--width-full);
@@ -435,45 +435,7 @@ body {
 }
 
 
-@media (width <= 768px) {
-    :root {
-        --width-12col: 100%
-    }
-
-    .stage_content h1 {
-        font-size: 44px;
-    }
-
-    .navigation {
-        height: 60px;
-    }
-
-    .menu_container li a {
-        font-size: 12px;
-        padding: 0 8px;
-    }
-
-    .content_area {
-        width: calc(100% - 40px);
-        padding: 40px 0;
-    }
-
-    .section_headline {
-        font-size: 26px;
-    }
-
-    .cast_list {
-        grid-template-columns: 1fr;
-    }
-
-    .footer_content {
-        width: calc(100% - 40px);
-        padding: 0;
-    }
-}
-
-
-/* Navigation: tickets button and active page */
+/*Navigation: tickets button and active page*/
 
 .menu_container li a.nav_tickets {
     background-color: var(--primary-color);
@@ -516,7 +478,7 @@ body {
     border-color: var(--forest-green);
 }
 
-/* Inner pages */
+/*Inner pages*/
 
 .page_intro {
     padding-top: 150px;
@@ -559,7 +521,7 @@ body {
     box-shadow: var(--card-shadow);
 }
 
-.ticket_card h5 {
+.ticket_card h3 {
     font-size: 20px;
     font-weight: 700;
     text-transform: uppercase;
@@ -585,27 +547,8 @@ body {
     background-color: var(--curtain-color-light);
 }
 
-@media (width <= 768px) {
-    .menu_container li a.nav_tickets {
-        padding: 6px 12px;
-        margin: 0 5px;
-    }
 
-    .page_intro {
-        padding-top: 110px;
-    }
-
-    .page_title {
-        font-size: 36px;
-    }
-
-    .ticket_list {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* Homepage: carousel, info boxes, call to action */
+/*Homepage: carousel, info boxes, call to action*/
 
 .carousel_track {
     position: relative;
@@ -672,7 +615,7 @@ body {
     margin-bottom: 10px;
 }
 
-.carousel_slide h5 {
+.carousel_slide h3 {
     font-size: 28px;
     font-weight: 700;
     margin-bottom: 10px;
@@ -745,22 +688,29 @@ body {
     margin-top: 10px;
 }
 
-@media (width <= 768px) {
-    .carousel_slide {
-        flex: 0 0 85%;
-    }
 
-    .info_list {
-        grid-template-columns: 1fr;
-    }
-
-    .call_to_action h2 {
-        font-size: 26px;
-    }
+/* Video */
+ 
+.video_wrapper {
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 16 / 9;
+    background-color: var(--black);
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+ 
+.video_wrapper video,
+.video_wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
 }
 
 
-/* Logo */
+/*Logo*/
 
 .logo_link {
     display: flex;
@@ -778,27 +728,8 @@ body {
     width: auto;
 }
 
-@media (width <= 768px) {
-    .logo {
-        height: 36px;
-    }
 
-    .hero_title_logo {
-        height: 150px;
-    }
-
-    .menu_container {
-        padding: 0 10px;
-    }
-
-    /* the logo already links home, so the Home link is hidden to save space */
-    .menu_container li a.nav_home {
-        display: none;
-    }
-}
-
-
-/* Flip cards (cast page) */
+/*Flip cards (cast page)*/
 
 .flip_hint {
     font-size: 14px;
@@ -885,37 +816,9 @@ body {
     color: var(--color-white);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .flip_inner {
-        transition: none;
-    }
-}
-
-@media (width <= 768px) {
-    .cast_list.flip_list {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
 
 
-@media (width <= 768px) {
-    .footer_columns {
-        grid-template-columns: 1fr 1fr;
-        padding-top: 40px;
-        padding-bottom: 40px;
-    }
-
-    .footer_brand {
-        grid-column: 1 / -1;
-    }
-
-    .footer_bottom .footer_content {
-        flex-direction: column;
-    }
-}
-
-
-/* Scenery behind the curtains */
+/*Scenery behind the curtains*/
 
 .stage_decor {
     position: absolute;
@@ -1000,6 +903,99 @@ body {
 }
 
 @media (width <= 768px) {
+    :root {
+        --width-12col: 100%
+    }
+
+    .stage_content h1 {
+        font-size: 44px;
+    }
+
+    .navigation {
+        height: 60px;
+    }
+
+    .menu_container li a {
+        font-size: 12px;
+        padding: 0 8px;
+    }
+
+    .content_area {
+        width: calc(100% - 40px);
+        padding: 40px 0;
+    }
+
+    .section_headline {
+        font-size: 26px;
+    }
+
+    .cast_list {
+        grid-template-columns: 1fr;
+    }
+
+    .footer_content {
+        width: calc(100% - 40px);
+        padding: 0;
+    }
+    .carousel_slide {
+        flex: 0 0 85%;
+    }
+
+    .info_list {
+        grid-template-columns: 1fr;
+    }
+
+    .call_to_action h2 {
+        font-size: 26px;
+    }
+        .menu_container li a.nav_tickets {
+        padding: 6px 12px;
+        margin: 0 5px;
+    }
+
+    .page_intro {
+        padding-top: 110px;
+    }
+
+    .page_title {
+        font-size: 36px;
+    }
+
+    .ticket_list {
+        grid-template-columns: 1fr;
+    }
+    .cast_list.flip_list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .logo {
+        height: 36px;
+    }
+
+    .hero_title_logo {
+        height: 150px;
+    }
+
+    .menu_container {
+        padding: 0 10px;
+    }
+
+    /*the logo already links home, so the Home link is hidden to save space*/
+    .menu_container li a.nav_home {
+        display: none;
+    }
+    .footer_columns {
+        grid-template-columns: 1fr 1fr;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .footer_brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer_bottom .footer_content {
+        flex-direction: column;
+    }
     .decor_tendrils_two,
     .decor_more_vines,
     .decor_leaf_three {
@@ -1028,11 +1024,4 @@ body {
     .decor_leaf_two {
         width: 8vw;
     }
-}
-
-
-/* Small colour touches */
-
-.carousel_slide:not(.carousel_slide_primary) .carousel_kicker {
-    color: var(--red-wine);
 }
